@@ -1,5 +1,6 @@
 # Roadmap — Estado atual Marisca
 
+- [ ] Acrescentar atalhos de Administração no cabeçalho, menu móvel e conta, exclusivos de administradores.
 - [x] Backend do fluxo de orçamento concluído (estado confirmado pelo responsável do projeto).
 - [x] Pedido público e consulta/aceitação de orçamento por link implementados.
 - [x] Administração de orçamentos e carregamento de fotos implementados.
