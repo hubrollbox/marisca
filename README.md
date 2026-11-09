@@ -118,7 +118,9 @@ Incluí 10 produtos de exemplo (lagosta, camarões, mexilhões, etc.)
 ## 👥 Utilizadores
 
 ### Acesso Admin:
-Para aceder à área de administração, use um email que contenha "admin" (ex: admin@marisca.pt)
+Para aceder à área de administração, utilize uma conta com papel admin, protegida por RLS.
+
+O email público é definido por `VITE_CONTACT_EMAIL`. Se estiver vazio, não são apresentados contactos por email.
 
 ### Funcionalidades de Admin:
 - Dashboard com métricas

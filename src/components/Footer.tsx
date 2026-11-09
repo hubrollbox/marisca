@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { Separator } from "@/components/ui/separator";
 import { Handshake } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export function Footer() {
   return (
@@ -143,12 +144,12 @@ export function Footer() {
             >
               +351 220 145 169
             </a>
-            <a 
-              href="mailto:info@marisca.pt" 
+            {CONTACT_EMAIL && <a 
+              href={`mailto:${CONTACT_EMAIL}`} 
               className="hover:text-primary-foreground transition-colors underline sm:no-underline sm:hover:underline"
             >
-              info@marisca.pt
-            </a>
+              {CONTACT_EMAIL}
+            </a>}
           </div>
         </div>
       </div>

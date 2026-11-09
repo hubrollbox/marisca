@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { Footer } from "@/components/Footer";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const Returns = () => {
   return (
@@ -139,10 +140,11 @@ const Returns = () => {
                 <div className="border-l-4 border-primary pl-4">
                   <h4 className="font-semibold">Passo 1: Contacto Imediato</h4>
                   <p className="text-muted-foreground text-sm">
-                    Contacte-nos imediatamente após receber o produto através do email 
-                    <a href="mailto:info@marisca.pt" className="text-primary hover:underline ml-1">
-                      info@marisca.pt
-                    </a> ou telefone +351 220 000 000.
+                    Contacte-nos imediatamente após receber o produto
+                    {CONTACT_EMAIL && <> através do email
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline ml-1">
+                        {CONTACT_EMAIL}
+                      </a> ou</>} pelo telefone +351 220 000 000.
                   </p>
                 </div>
                 
@@ -239,11 +241,11 @@ const Returns = () => {
                     Contactar Suporte
                   </Button>
                 </Link>
-                <a href="mailto:info@marisca.pt">
+                {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>
                   <Button variant="outline" size="lg">
-                    info@marisca.pt
+                    {CONTACT_EMAIL}
                   </Button>
-                </a>
+                </a>}
               </div>
             </CardContent>
           </Card>

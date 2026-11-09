@@ -15,7 +15,7 @@ export default function Index() {
       <SEO
         title="Marisca - Da Maré para a Sua Mesa"
         description="Marisco fresco da lota para a sua mesa em poucas horas. Frescura, autenticidade e qualidade diretamente do mar."
-        canonical="https://marisca.pt"
+        canonical="https://marisca.vercel.app"
         schemaMarkup={generateWebsiteSchema()}
       />
 

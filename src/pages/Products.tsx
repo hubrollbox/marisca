@@ -15,7 +15,7 @@ const Products = () => {
       <SEO
         title="Produtos de Marisco Fresco"
         description="Descubra a nossa seleção de marisco fresco da costa portuguesa. Lagosta, camarão, amêijoas, percebes e muito mais."
-        canonical="https://marisca.pt/produtos"
+        canonical="https://marisca.vercel.app/produtos"
         schemaMarkup={generateBreadcrumbSchema([
           { name: "Início", url: "/" },
           { name: "Produtos", url: "/produtos" },

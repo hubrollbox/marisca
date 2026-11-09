@@ -68,7 +68,7 @@ const Partnerships = () => {
       <SEO 
         title="Parcerias - Marisca"
         description="Junte-se à Marisca. Procuramos parceiros que partilhem a nossa paixão pela frescura e autenticidade do mar."
-        canonical="https://marisca.pt/parcerias"
+        canonical="https://marisca.vercel.app/parcerias"
       />
       
       <div className="min-h-screen bg-background flex flex-col">

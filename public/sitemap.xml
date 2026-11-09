@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://marisca.pt/</loc>
+    <loc>https://marisca.vercel.app/</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/produtos</loc>
+    <loc>https://marisca.vercel.app/produtos</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/sobre</loc>
+    <loc>https://marisca.vercel.app/sobre</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/contactos</loc>
+    <loc>https://marisca.vercel.app/contactos</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/faq</loc>
+    <loc>https://marisca.vercel.app/faq</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/devolucoes</loc>
+    <loc>https://marisca.vercel.app/devolucoes</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/politica-privacidade</loc>
+    <loc>https://marisca.vercel.app/politica-privacidade</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/termos-condicoes</loc>
+    <loc>https://marisca.vercel.app/termos-condicoes</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/politica-cookies</loc>
+    <loc>https://marisca.vercel.app/politica-cookies</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/parcerias</loc>
+    <loc>https://marisca.vercel.app/parcerias</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/como-funciona</loc>
+    <loc>https://marisca.vercel.app/como-funciona</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marisca.pt/livro-reclamacoes</loc>
+    <loc>https://marisca.vercel.app/livro-reclamacoes</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

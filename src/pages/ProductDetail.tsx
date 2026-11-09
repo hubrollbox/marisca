@@ -55,7 +55,7 @@ const ProductDetail = () => {
       <SEO
         title={`${product.name} | Marisca`}
         description={product.description || `${product.name} fresco, da lota para a sua mesa em poucas horas.`}
-        canonical={`https://marisca.pt/produtos/${product.id}`}
+        canonical={`https://marisca.vercel.app/produtos/${product.id}`}
       />
       <Header />
 
