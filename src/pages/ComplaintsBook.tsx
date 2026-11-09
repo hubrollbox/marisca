@@ -82,7 +82,7 @@ const ComplaintsBook = () => {
       <SEO 
         title="Livro de Reclamações - Marisca"
         description="Livro de Reclamações Online da Marisca. Exerça o seu direito de reclamação de forma simples e rápida."
-        canonical="https://marisca.pt/livro-reclamacoes"
+        canonical="https://marisca.vercel.app/livro-reclamacoes"
       />
       
       <div className="min-h-screen bg-background flex flex-col">

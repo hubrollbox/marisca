@@ -11,3 +11,4 @@
 - Order status labels/colors/flow live in `src/lib/order-status.ts`; reports in `src/lib/admin-reports.ts`; admin sections are separate components in `src/components/admin/`.
 - Colors only via semantic tokens in `src/index.css`; the `cta` Button variant is the only use of the accent color. Why: brand rule (accent reserved for CTAs) and AA contrast.
 - Tests: `npm test` (vitest), next to the code as `*.test.ts`.
+- Public email links and structured contact data use the optional shared `src/lib/contact.ts` configuration; omit them when unset. Why: contact details must not be inferred from the website domain.

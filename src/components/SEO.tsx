@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { CONTACT_EMAIL, getEmailContactPoint } from '@/lib/contact';
 
 interface SEOProps {
   title?: string;
@@ -13,12 +14,12 @@ export function SEO({
   title = "Marisca - Da Maré para a Sua Mesa",
   description = "Marisco fresco da lota para a sua mesa em poucas horas. Frescura, autenticidade e qualidade diretamente do mar.",
   canonical,
-  ogImage = "/icon-512.png",
+  ogImage = "https://marisca.vercel.app/icon-512.png",
   ogType = "website",
   schemaMarkup,
 }: SEOProps) {
   const fullTitle = title.includes('Marisca') ? title : `${title} | Marisca`;
-  const url = canonical || window.location.href;
+  const url = canonical || `https://marisca.vercel.app${window.location.pathname}`;
 
   return (
     <Helmet>
@@ -62,18 +63,14 @@ export function SEO({
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "Marisca",
-          "url": "https://marisca.pt",
-          "logo": "https://marisca.pt/icon-512.png",
+          "url": "https://marisca.vercel.app",
+          "logo": "https://marisca.vercel.app/icon-512.png",
           "description": "Marisco fresco da lota para a sua mesa em poucas horas",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "PT"
           },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "info@marisca.pt"
-          }
+          ...getEmailContactPoint(CONTACT_EMAIL)
         })}
       </script>
     </Helmet>

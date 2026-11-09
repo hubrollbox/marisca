@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://marisca.pt/sitemap.xml
+Sitemap: https://marisca.vercel.app/sitemap.xml
 
 # Disallow admin and private pages
 Disallow: /admin

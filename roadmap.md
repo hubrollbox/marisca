@@ -1,10 +1,10 @@
-# Roadmap — Plano de correção Marisca
+# Roadmap — Estado atual Marisca
 
-- [x] Etapa 1 — Pagamento seguro (código pronto: preços/stock/defeso no servidor, webhook verificado e sem repetições, só o servidor marca pago, carrinho só limpa após pagamento)
-  - [ ] Publicar as funções de pagamento (`create-payment`, `stripe-webhook`, `order-status`) — bloqueado: ligação Supabase sem permissões
-  - [ ] Migração da base de dados (colunas de defeso/ficha técnica, remover permissões de clientes alterarem encomendas, proteger baixa de stock) — bloqueado: ligação Supabase sem permissões
-- [x] Etapa 2 — Limpeza (Excel, demo, Grelhado, carrinho duplicado)
-- [x] Etapa 3 — Admin completo (editar/apagar produtos, parcerias, reclamações, defeso, dividir Admin, export CSV)
-- [x] Etapa 4 — Dados sempre atualizados (carrinho com preços atuais, useProduct, React Query)
-- [x] Etapa 5 — Paleta oficial, tipografia da marca e contraste AA
-- [x] Etapa 6 — Testes automáticos (`npm test`)
+- [x] Backend do fluxo de orçamento concluído (estado confirmado pelo responsável do projeto).
+- [x] Pedido público e consulta/aceitação de orçamento por link implementados.
+- [x] Administração de orçamentos e carregamento de fotos implementados.
+- [ ] Pagamento online — falta concluir a integração; depende do responsável do backend externo.
+- [ ] Fotos dos produtos — falta carregar e associar as fotografias no painel de administração.
+- [ ] Contacto público — falta fornecer o email válido e configurar VITE_CONTACT_EMAIL; sem valor, o email fica oculto.
+- [x] Limpeza do domínio antigo no frontend; 75 testes aprovados e endereços de pesquisa/partilha atualizados para a Vercel.
+- [ ] Referências históricas e remetente no backend protegido — aguardam o responsável externo; pedido documentado em docs/pedido-bd.md.

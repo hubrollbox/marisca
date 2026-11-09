@@ -9,7 +9,7 @@ export function generateProductSchema(product: Product) {
     "description": product.description || `${product.name} fresco da costa portuguesa`,
     ...(product.image_url ? { "image": product.image_url } : {}),
     "sku": product.id,
-    "url": `https://marisca.pt/produtos/${product.id}`,
+    "url": `https://marisca.vercel.app/produtos/${product.id}`,
     "brand": {
       "@type": "Brand",
       "name": "Marisca"
@@ -25,7 +25,7 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": `https://marisca.pt${item.url}`
+      "item": `https://marisca.vercel.app${item.url}`
     }))
   };
 }
@@ -35,11 +35,11 @@ export function generateWebsiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Marisca",
-    "url": "https://marisca.pt",
+    "url": "https://marisca.vercel.app",
     "description": "Marisco fresco da lota para a sua mesa em poucas horas",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://marisca.pt/produtos?q={search_term_string}",
+      "target": "https://marisca.vercel.app/produtos?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

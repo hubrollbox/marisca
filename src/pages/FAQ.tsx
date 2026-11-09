@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { Footer } from "@/components/Footer";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const FAQ = () => {
   const faqData = [
@@ -93,7 +94,9 @@ const FAQ = () => {
         },
         {
           question: "Como solicitar um reembolso?",
-          answer: "Para solicitar um reembolso, contacte-nos através do email info@marisca.pt com o número da encomenda e o motivo. Analisaremos cada caso individualmente."
+          answer: CONTACT_EMAIL
+            ? `Para solicitar um reembolso, contacte-nos através do email ${CONTACT_EMAIL} com o número da encomenda e o motivo. Analisaremos cada caso individualmente.`
+            : "Para solicitar um reembolso, consulte a página de contactos e indique o número da encomenda e o motivo. Analisaremos cada caso individualmente."
         },
         {
           question: "Quanto tempo demora o reembolso?",
@@ -169,11 +172,11 @@ const FAQ = () => {
                   Contactar-nos
                 </Button>
               </Link>
-              <a href="mailto:info@marisca.pt">
+              {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>
                 <Button variant="outline" size="lg">
                   Enviar Email
                 </Button>
-              </a>
+              </a>}
             </div>
           </CardContent>
         </Card>

@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { Footer } from "@/components/Footer";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -81,7 +82,7 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Info */}
           <div className="space-y-6">
-            <Card>
+            {CONTACT_EMAIL && <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Mail className="h-5 w-5" />
@@ -93,13 +94,13 @@ const Contact = () => {
                   Para dúvidas gerais e encomendas:
                 </p>
                 <a 
-                  href="mailto:info@marisca.pt" 
+                  href={`mailto:${CONTACT_EMAIL}`} 
                   className="text-primary hover:underline font-medium"
                 >
-                  info@marisca.pt
+                  {CONTACT_EMAIL}
                 </a>
               </CardContent>
-            </Card>
+            </Card>}
 
             <Card>
               <CardHeader>
@@ -265,13 +266,13 @@ const Contact = () => {
               <div>
                 <h4 className="font-medium mb-2">Para Reclamações</h4>
                 <p className="text-muted-foreground">
-                  Utilize o nosso livro de reclamações online ou contacte-nos diretamente por email.
+                  {CONTACT_EMAIL ? "Utilize o nosso livro de reclamações online ou contacte-nos diretamente por email." : "Utilize o nosso livro de reclamações online."}
                 </p>
               </div>
               <div>
                 <h4 className="font-medium mb-2">Para Parcerias Comerciais</h4>
                 <p className="text-muted-foreground">
-                  Interessado numa parceria? Envie-nos um email com a sua proposta.
+                  {CONTACT_EMAIL ? "Interessado numa parceria? Envie-nos um email com a sua proposta." : <Link to="/parcerias" className="text-primary hover:underline">Interessado numa parceria? Envie-nos a sua proposta.</Link>}
                 </p>
               </div>
             </div>

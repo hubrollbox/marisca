@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { Footer } from "@/components/Footer";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export default function TermsConditions() {
   return (
@@ -91,12 +92,13 @@ export default function TermsConditions() {
 
             <section>
               <h2 className="text-lg sm:text-xl font-semibold text-primary mb-3">7. Contacto</h2>
-              <p className="text-foreground leading-relaxed text-sm sm:text-base">
-                Para questões sobre as suas encomendas, contacte-nos: 
-                <a href="mailto:info@marisca.pt" className="text-accent hover:underline ml-1">
-                  info@marisca.pt
+              {CONTACT_EMAIL && <p className="text-foreground leading-relaxed text-sm sm:text-base">
+                Para questões sobre as suas encomendas, contacte-nos:
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline ml-1">
+                  {CONTACT_EMAIL}
                 </a>
-              </p>
+              </p>}
+              <Link to="/contactos" className="text-primary hover:underline">Consultar contactos</Link>
             </section>
           </CardContent>
         </Card>
