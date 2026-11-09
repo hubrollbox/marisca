@@ -1,13 +1,14 @@
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/hooks/use-auth";
+import { useAdmin } from "@/hooks/use-admin";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import { ArrowLeft, Clock, Package, User, LogOut, Loader2 } from "lucide-react";
+import { ArrowLeft, Clock, Package, User, LogOut, Loader2, Shield, ArrowRight } from "lucide-react";
 import { AddressManager } from "@/components/AddressManager";
 import { STATE_LABELS } from "@/lib/catalog";
 import {
@@ -37,16 +38,18 @@ interface Order {
 export default function Dashboard() {
   const navigate = useNavigate();
   const { user, signOut, loading } = useAuth();
+  const { isAdmin, loading: adminLoading } = useAdmin();
 
   const { data: orders = [], isLoading: loadingOrders, isError, refetch } = useQuery({
     queryKey: ["my-orders", user?.id],
     enabled: !!user,
     refetchInterval: 60_000,
     queryFn: async () => {
+      if (!user) return [];
       const { data, error } = await supabase
         .from("orders")
         .select("*, order_items (quantity, unit_price, state, products (name, image_url))")
-        .eq("user_id", user!.id)
+        .eq("user_id", user.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as unknown as Order[];
@@ -97,6 +100,20 @@ export default function Dashboard() {
       </div>
 
       <div className="max-w-md mx-auto p-4 space-y-6">
+        {isAdmin && !adminLoading && (
+          <section aria-labelledby="admin-access-title" className="space-y-3 border-b pb-6">
+            <h2 id="admin-access-title" className="text-lg font-semibold flex items-center gap-2">
+              <Shield className="h-5 w-5 shrink-0" />
+              Painel de Administração
+            </h2>
+            <Button variant="cta" asChild className="w-full min-h-11">
+              <Link to="/admin">
+                Aceder à Gestão Marisca
+                <ArrowRight className="h-4 w-4 ml-2 shrink-0" />
+              </Link>
+            </Button>
+          </section>
+        )}
         {/* User Info */}
         <Card>
           <CardHeader>

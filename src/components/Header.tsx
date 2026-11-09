@@ -1,9 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, User, Menu, X } from "lucide-react";
+import { Search, User, Menu, X, Shield } from "lucide-react";
 import { MariscaLogo } from "@/components/MariscaLogo";
 import { useAuth } from "@/hooks/use-auth";
+import { useAdmin } from "@/hooks/use-admin";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -22,6 +23,8 @@ export const Header = ({
 }: HeaderProps) => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isAdmin, loading: adminLoading } = useAdmin();
+  const showAdminAccess = Boolean(user && isAdmin && !adminLoading);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigationLinks = [
@@ -42,7 +45,7 @@ export const Header = ({
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-4">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-4">
             {navigationLinks.map((link) => (
               <Button
                 key={link.path}
@@ -54,10 +57,24 @@ export const Header = ({
                 {link.label}
               </Button>
             ))}
+            {showAdminAccess && (
+              <Button
+                variant="ghost"
+                size="sm"
+                asChild
+                className="min-h-11 text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                <Link to="/admin">
+                  <Shield className="h-4 w-4 mr-2" />
+                  Administração
+                </Link>
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="icon"
               onClick={() => user ? navigate("/dashboard") : navigate("/auth")}
+              aria-label={user ? "A Minha Conta" : "Iniciar sessão"}
               className="hover:bg-primary-foreground/10"
             >
               <User className="h-5 w-5" />
@@ -66,8 +83,8 @@ export const Header = ({
 
           {/* Mobile Menu */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="icon" aria-label="Abrir menu" className="hover:bg-primary-foreground/10">
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
             </SheetTrigger>
@@ -86,6 +103,18 @@ export const Header = ({
                     {link.label}
                   </Button>
                 ))}
+                {showAdminAccess && (
+                  <Button
+                    variant="ghost"
+                    asChild
+                    className="min-h-11 text-primary-foreground hover:bg-primary-foreground/10 justify-start text-lg"
+                  >
+                    <Link to="/admin" onClick={() => setMobileMenuOpen(false)}>
+                      <Shield className="h-5 w-5 mr-2" />
+                      Administração
+                    </Link>
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   onClick={() => {
