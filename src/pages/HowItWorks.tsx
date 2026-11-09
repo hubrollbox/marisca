@@ -33,7 +33,7 @@ const HowItWorks = () => {
       <SEO 
         title="Como Funciona - Marisca"
         description="Simples como a maré. Descubra como encomendar marisco fresco da lota à sua mesa em poucas horas."
-        canonical="https://marisca.pt/como-funciona"
+        canonical="https://marisca.vercel.app/como-funciona"
       />
       
       <div className="min-h-screen bg-background flex flex-col">
