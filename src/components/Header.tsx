@@ -19,7 +19,7 @@ export const Header = ({
   showSearch = false, 
   searchTerm = "", 
   onSearchChange,
-  variant = "default" 
+  variant: _variant = "default"
 }: HeaderProps) => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -118,7 +118,11 @@ export const Header = ({
                 <Button
                   variant="outline"
                   onClick={() => {
-                    user ? navigate("/dashboard") : navigate("/auth");
+                    if (user) {
+                      navigate("/dashboard");
+                    } else {
+                      navigate("/auth");
+                    }
                     setMobileMenuOpen(false);
                   }}
                   className="bg-transparent border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 justify-start text-lg"

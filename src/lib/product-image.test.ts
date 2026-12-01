@@ -16,7 +16,7 @@ describe("product image", () => {
     expect(buildImagePath("", "image/png", 1)).toMatch(/^[0-9a-f-]{36}-1\.png$/);
   });
   it("só reconhece URLs deste bucket", () => {
-    expect(pathFromPublicUrl("https://x.supabase.co/storage/v1/object/public/product-images/a-1.png")).toBe("a-1.png");
+    expect(pathFromPublicUrl("https://x.test/storage/v1/object/public/product-images/a-1.png")).toBe("a-1.png");
     expect(pathFromPublicUrl("https://outro.com/a.png")).toBeNull();
   });
 });
