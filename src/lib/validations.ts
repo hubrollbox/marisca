@@ -19,7 +19,7 @@ export const addressSchema = z.object({
   street: z.string().trim().min(1, "Morada é obrigatória").max(200, "Morada deve ter no máximo 200 caracteres"),
   city: z.string().trim().min(1, "Cidade é obrigatória").max(100, "Cidade deve ter no máximo 100 caracteres"),
   postalCode: z.string().trim().regex(/^\d{4}-\d{3}$/, "Código postal deve ter o formato 0000-000"),
-  phone: z.string().trim().regex(/^[0-9\s\+\-\(\)]+$/, "Telefone inválido").min(9, "Telefone deve ter pelo menos 9 dígitos").max(20, "Telefone deve ter no máximo 20 caracteres"),
+  phone: z.string().trim().regex(/^[-0-9\s+()]+$/, "Telefone inválido").min(9, "Telefone deve ter pelo menos 9 dígitos").max(20, "Telefone deve ter no máximo 20 caracteres"),
 });
 
 export const guestEmailSchema = z.object({
@@ -70,7 +70,7 @@ export const partnershipSchema = z.object({
 export const complaintSchema = z.object({
   name: z.string().trim().min(1, "Nome é obrigatório").max(100, "Nome deve ter no máximo 100 caracteres"),
   email: z.string().trim().email("Email inválido").max(255, "Email deve ter no máximo 255 caracteres"),
-  phone: z.string().trim().regex(/^[0-9\s\+\-\(\)]+$/, "Telefone inválido").min(9, "Telefone deve ter pelo menos 9 dígitos").max(20, "Telefone deve ter no máximo 20 caracteres").optional(),
+  phone: z.string().trim().regex(/^[-0-9\s+()]+$/, "Telefone inválido").min(9, "Telefone deve ter pelo menos 9 dígitos").max(20, "Telefone deve ter no máximo 20 caracteres").optional(),
   complaintType: z.enum(["produto", "entrega", "atendimento", "outro"], {
     errorMap: () => ({ message: "Tipo de reclamação inválido" })
   }),
