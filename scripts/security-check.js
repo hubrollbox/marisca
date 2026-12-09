@@ -5,8 +5,9 @@
  * Verifies that no sensitive data is committed to the repository
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Patterns to check for sensitive data
 const SENSITIVE_PATTERNS = [
@@ -126,8 +127,8 @@ function main() {
   process.exit(1);
 }
 
-if (require.main === module) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main();
 }
 
-module.exports = { scanFile, scanDirectory, SENSITIVE_PATTERNS };
+export { scanFile, scanDirectory, SENSITIVE_PATTERNS };
